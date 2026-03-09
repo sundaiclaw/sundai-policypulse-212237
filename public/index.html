@@ -1,0 +1,13 @@
+<!doctype html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>PolicyPulse</title>
+<style>body{font-family:system-ui;max-width:900px;margin:40px auto;padding:0 16px}textarea{width:100%;min-height:140px;margin:8px 0}button{padding:10px 14px}pre{white-space:pre-wrap;background:#111;color:#0f0;padding:12px;border-radius:8px}</style></head>
+<body><h1>PolicyPulse</h1><p>Turn new AI policy changes into concrete launch-risk actions.</p>
+<label>New policy update</label><textarea id="policy">OpenAI delayed adult mode; regulators increase scrutiny on harmful outputs.</textarea>
+<label>Current workflow context</label><textarea id="ctx">We auto-generate user-facing summaries and deploy daily without legal review.</textarea>
+<button onclick="run()">Analyze with AI</button><p id="s"></p><pre id="out"></pre>
+<script>
+async function run(){
+s.textContent='Analyzing...';out.textContent='';
+const r=await fetch('/api/analyze',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({policyUpdate:policy.value,workflowContext:ctx.value})});
+const j=await r.json();s.textContent=r.ok?'Done':'Error';out.textContent=j.output||JSON.stringify(j,null,2);
+}
+</script></body></html>
